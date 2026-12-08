@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohsin & Laraib Nikkah Ceremony</title>
+<meta property="og:title" content="Mohsin & Laraib Nikkah Ceremony">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohsin1762.github.io/mohsin-laraib-nikkah/">
+<meta property="og:description" content="Wednesday, December 23rd, 2026 · 1:00 PM · The Serene Farm, Islamabad. Tap to open your invitation.">
+<meta property="og:image" content="https://mohsin1762.github.io/mohsin-laraib-nikkah/preview.jpg?v=7">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A tappable Nikkah wedding invitation. The cover shows a couple in peach-beige outfits under a rose-draped arch with curtains and lanterns; tapping it casts a spotlight and opens a blush card with pink and white roses, drifting petals and sparkles. It lists the date, time, venue and RSVP with a live countdown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  /* VOICE tender, formal. IDEA a printed Nikkah card behind curtains, revealed under a spotlight.
+     PICTURE couple under a rose arch. COLOUR peach, blush, rose pink, gold. TYPE Great Vibes + Cormorant. LAYOUT one card, centred. */
+  :root {
+    --page: #f4e3da; --page-text: #5a3a32;
+    --gold: #c9a06a; --gold-deep: #a8763f;
+    --ink: #5a3a32; --ink-soft: #85625a; --rose: #c25e70;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #2a1c1b; --page-text: #f1dcd2; color-scheme: dark; } }
+  :root[data-theme="dark"] { --page: #2a1c1b; --page-text: #f1dcd2; color-scheme: dark; }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { height: 100%; overflow-x: clip; }
+  body {
+    margin: 0; min-height: 100%; background: var(--page); color: var(--page-text);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    display: flex; align-items: center; justify-content: center; padding: 24px 16px; overflow-x: clip;
+  }
+  .stage { width: 100%; max-width: 470px; position: relative; }
+  .shell { position: relative; aspect-ratio: 445 / 632; border-radius: 10px; }
+  .card, .front { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; container-type: inline-size; }
+  .card > svg, .front > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .card { background: #fbf0ea; box-shadow: 0 30px 60px -24px rgba(110,60,50,.45); }
+  .front {
+    z-index: 3; cursor: pointer; border: 0; padding: 0; background: #f6e4da; font: inherit; color: inherit;
+    box-shadow: 0 30px 60px -24px rgba(110,60,50,.5);
+    transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.2,1), filter .8s ease;
+  }
+  .front:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+  .lighting .front { filter: brightness(1.18) saturate(1.05); }
+  .opened .front { opacity: 0; transform: scale(1.08); pointer-events: none; }
+
+  /* Spotlight */
+  .beam {
+    position: absolute; z-index: 4; left: 50%; top: -14%; width: 150%; height: 128%; transform: translateX(-50%);
+    background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(255,250,236,.95) 0%, rgba(255,238,220,.6) 30%, rgba(255,230,215,0) 72%);
+    clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+    opacity: 0; pointer-events: none; mix-blend-mode: screen; transition: opacity .7s ease;
+  }
+  .flash { position: absolute; z-index: 4; inset: 0; border-radius: 10px; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(255,252,244,1) 0%, rgba(255,246,236,.85) 35%, rgba(255,240,230,0) 75%); }
+  .lighting .beam { opacity: 1; }
+  .opened .beam { opacity: .42; animation: breathe 5s ease-in-out 2.2s infinite; }
+  .opened .flash { animation: flash 1.8s ease-out forwards; }
+  @keyframes flash { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes breathe { 50% { opacity: .26; } }
+
+  .sway { transform-box: view-box; animation: sway 6s ease-in-out infinite alternate; }
+  .sway.b { animation-duration: 7.5s; animation-delay: -2s; }
+  @keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+  .flicker { animation: flicker 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  @keyframes flicker { 50% { opacity: .75; transform: scale(.92); } }
+  .swing { transform-box: view-box; animation: swing 5s ease-in-out infinite alternate; }
+  @keyframes swing { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+  #fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 20; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } #fx { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="rP" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#fde6ea"/><stop offset=".6" stop-color="#f3aebd"/><stop offset="1" stop-color="#d9849a"/></radialGradient>
+    <radialGradient id="rW" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#fffefc"/><stop offset=".7" stop-color="#f8efea"/><stop offset="1" stop-color="#e4d3ca"/></radialGradient>
+    <radialGradient id="rR" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#f29aa4"/><stop offset=".6" stop-color="#d24c62"/><stop offset="1" stop-color="#9c2a40"/></radialGradient>
+    <radialGradient id="rB" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#fff2ec"/><stop offset=".65" stop-color="#f7d3c6"/><stop offset="1" stop-color="#e2ad9c"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd3a0"/><stop offset=".5" stop-color="#c9a06a"/><stop offset="1" stop-color="#9d723b"/></linearGradient>
+    <linearGradient id="lampG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d9"/><stop offset="1" stop-color="#f3c97d"/></linearGradient>
+    <radialGradient id="glowG"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="peach" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4b6ad"/><stop offset=".45" stop-color="#f8e0da"/><stop offset="1" stop-color="#dba79e"/></linearGradient>
+    <linearGradient id="peachDeep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d49d97"/><stop offset=".5" stop-color="#ecc2bb"/><stop offset="1" stop-color="#c78e88"/></linearGradient>
+    <linearGradient id="shalwar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ebe3da"/><stop offset=".5" stop-color="#fdfaf6"/><stop offset="1" stop-color="#e5dcd2"/></linearGradient>
+    <linearGradient id="lehenga" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2b2a8"/><stop offset=".35" stop-color="#f6dbd3"/><stop offset=".6" stop-color="#f0cfc6"/><stop offset="1" stop-color="#d8a299"/></linearGradient>
+    <linearGradient id="pinkBeige" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d5a199"/><stop offset=".5" stop-color="#eec8c0"/><stop offset="1" stop-color="#c9918a"/></linearGradient>
+    <linearGradient id="kurta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ece4dc"/><stop offset=".5" stop-color="#fffdfa"/><stop offset="1" stop-color="#e6ddd3"/></linearGradient>
+    <linearGradient id="veil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fae3de" stop-opacity=".92"/><stop offset="1" stop-color="#eec3bb" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eac9ab"/><stop offset="1" stop-color="#cfa281"/></linearGradient>
+    <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3d2c4"/><stop offset=".35" stop-color="#fff6f2"/><stop offset=".7" stop-color="#efc8b8"/><stop offset="1" stop-color="#f9e2d8"/></linearGradient>
+    <symbol id="rose" viewBox="-21 -21 42 42" overflow="visible">
+      <circle r="20"/>
+      <g fill="none" stroke="#000" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round">
+        <path d="M-17,-4 C-14,-15 2,-20 12,-13"/><path d="M16,-2 C17,9 8,17 -4,17"/><path d="M-9,15 C-17,10 -19,2 -16,-6"/>
+        <path d="M-11,-7 C-6,-14 7,-13 10,-5"/><path d="M10,3 C8,10 -2,12 -8,8"/>
+      </g>
+      <circle r="7.5" fill="#fff" fill-opacity=".28"/>
+      <path d="M0,0 C3,-3 6,0 3,4 C-1,7 -6,3 -4,-2 C-2,-7 6,-8 8,-2" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".9" stroke-linecap="round"/>
+    </symbol>
+    <g id="leaf"><path d="M0,0 C6,-6.5 16,-6.5 22,0 C16,6.5 6,6.5 0,0 Z"/><path d="M1,0 H20" stroke="#fff" stroke-opacity=".3" stroke-width=".6"/></g>
+    <g id="blossom" fill="#fffdfb" stroke="#ead6cc" stroke-width=".4">
+      <circle cx="0" cy="-3.6" r="2.8"/><circle cx="3.4" cy="-1.1" r="2.8"/><circle cx="2.1" cy="2.9" r="2.8"/><circle cx="-2.1" cy="2.9" r="2.8"/><circle cx="-3.4" cy="-1.1" r="2.8"/>
+      <circle r="1.4" fill="#e9b7a3" stroke="none"/>
+    </g>
+    <g id="lantern">
+      <circle cx="0" cy="55" r="42" fill="url(#glowG)"/>
+      <circle cx="0" cy="-3" r="3" fill="none" stroke="#b08850" stroke-width="1.4"/>
+      <path d="M-10,14 C-10,6 -4,2 0,0 C4,2 10,6 10,14 Z" fill="url(#gold)"/>
+      <rect x="-15" y="14" width="30" height="5" rx="1" fill="url(#gold)"/>
+      <path d="M-14,19 L-19,32 L-19,72 L-14,82 L14,82 L19,72 L19,32 L14,19 Z" fill="url(#lampG)" stroke="#b08850" stroke-width="1.6"/>
+      <g stroke="#b08850" stroke-width="1.1"><path d="M-6,21 V81 M6,21 V81 M-19,32 H19 M-19,72 H19"/></g>
+      <ellipse class="flicker" cx="0" cy="54" rx="4.5" ry="8.5" fill="#fffbe8"/>
+      <path d="M-13,82 L13,82 L7,92 L0,99 L-7,92 Z" fill="url(#gold)"/>
+      <path d="M0,99 V110" stroke="#b08850" stroke-width="1.4"/><circle cx="0" cy="112" r="2.4" fill="#b08850"/>
+    </g>
+    <g id="candle">
+      <circle cx="0" cy="-22" r="22" fill="url(#glowG)"/>
+      <rect x="-7" y="-14" width="14" height="22" rx="2" fill="#fff8f1" stroke="#ead3c5" stroke-width=".8"/>
+      <path class="flicker" d="M0,-26 C4,-20 3,-16 0,-15 C-3,-16 -4,-20 0,-26 Z" fill="#ffd98a"/>
+    </g>
+  </defs>
+</svg>
+
+<main class="stage" id="stage">
+  <div class="shell">
+    <!-- Inside of the card -->
+    <article class="card" aria-label="Nikkah invitation">
+      <svg viewBox="0 0 445 632" aria-hidden="true">
+        <defs>
+          <pattern id="girih" width="44" height="44" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke="#f0d6ca" stroke-width=".8">
+              <rect x="13" y="13" width="18" height="18"/><rect x="13" y="13" width="18" height="18" transform="rotate(45 22 22)"/><circle cx="22" cy="22" r="3.5"/>
+            </g>
+          </pattern>
+          <radialGradient id="panelG" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#fffdfb"/><stop offset="1" stop-color="#fbece4"/></radialGradient>
+          <linearGradient id="mosqueG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efd3c7" stop-opacity=".95"/><stop offset="1" stop-color="#f6e2d8" stop-opacity=".4"/></linearGradient>
+          <clipPath id="panelClip"><path d="M92,640 V140 C92,104 122,95 150,82 C186,66 206,48 222.5,24 C239,48 259,66 295,82 C323,95 353,104 353,140 V640 Z"/></clipPath>
+          <mask id="crescentMask"><rect width="445" height="632" fill="#000"/><circle cx="388" cy="62" r="24" fill="#fff"/><circle cx="398" cy="54" r="21" fill="#000"/></mask>
+        </defs>
+        <rect width="445" height="632" fill="#fbf0ea"/>
+        <rect width="445" height="632" fill="url(#girih)" opacity=".85"/>
+        <path d="M78,640 V134 C78,90 113,80 143,66 C180,50 202,30 222.5,4 C243,30 265,50 302,66 C332,80 367,90 367,134 V640 Z" fill="#fffaf7" stroke="#c9a06a" stroke-width="1.6"/>
+        <path d="M92,640 V140 C92,104 122,95 150,82 C186,66 206,48 222.5,24 C239,48 259,66 295,82 C323,95 353,104 353,140 V640 Z" fill="url(#panelG)" stroke="#c9a06a" stroke-width="1.1"/>
+        <path d="M85,640 V137 C85,97 117,87 146,74 C183,58 204,39 222.5,14 C241,39 262,58 299,74 C328,87 360,97 360,137 V640" fill="none" stroke="#ecd3a8" stroke-width=".6"/>
+        <g transform="translate(222.5,52)" fill="none" stroke="#c9a06a" stroke-width="1.1" stroke-linecap="round">
+          <path d="M0,-8 C3,-3 3,1 0,5 C-3,1 -3,-3 0,-8 Z" fill="#d68a9a" stroke="#c9a06a"/>
+          <path d="M-3,3 C-9,-2 -17,0 -20,6 C-15,4 -10,5 -5,8"/><path d="M3,3 C9,-2 17,0 20,6 C15,4 10,5 5,8"/><path d="M-24,9 H24"/>
+        </g>
+        <g clip-path="url(#panelClip)" fill="url(#mosqueG)">
+          <rect x="133" y="440" width="7" height="130"/><path d="M130,442 H143 L136.5,420 Z"/><circle cx="136.5" cy="438" r="5"/>
+          <rect x="305" y="440" width="7" height="130"/><path d="M302,442 H315 L308.5,420 Z"/><circle cx="308.5" cy="438" r="5"/>
+          <rect x="114" y="478" width="5" height="100"/><path d="M112,480 H121 L116.5,464 Z"/>
+          <rect x="326" y="478" width="5" height="100"/><path d="M324,480 H333 L328.5,464 Z"/>
+          <path d="M178,522 C178,486 204,478 222.5,458 C241,478 267,486 267,522 Z"/>
+          <path d="M146,532 C146,512 158,506 166,496 C174,506 186,512 186,532 Z"/><path d="M259,532 C259,512 271,506 279,496 C287,506 299,512 299,532 Z"/>
+          <rect x="120" y="520" width="205" height="120"/>
+        </g>
+        <g class="swing" style="transform-origin:56px 0px"><path d="M56,0 V262" stroke="#b08850" stroke-width="1"/><use href="#lantern" transform="translate(56,265) scale(1.05)"/></g>
+        <g class="swing" style="transform-origin:389px 0px;animation-delay:-2.5s"><path d="M389,0 V262" stroke="#b08850" stroke-width="1"/><use href="#lantern" transform="translate(389,265) scale(1.05)"/></g>
+        <rect width="445" height="632" fill="url(#gold)" mask="url(#crescentMask)"/>
+        <path transform="translate(404,66) scale(.55)" fill="url(#gold)" d="M0,-12 L3.5,-4 L12,-3.7 L5.5,2 L7.4,10.5 L0,6 L-7.4,10.5 L-5.5,2 L-12,-3.7 L-3.5,-4 Z"/>
+        <g id="floraIn"></g>
+        <!-- Couple, seen from behind -->
+        <g>
+          <ellipse cx="226" cy="628" rx="70" ry="5" fill="#d9a89c" opacity=".35"/>
+          <path d="M170,522 C172,509 184,503 197,503 C210,503 222,509 225,522 L233,632 L161,632 Z" fill="url(#peach)"/>
+          <path d="M197,505 V632" stroke="#c9a06a" stroke-width="1"/>
+          <path d="M163,610 H231" stroke="#c9a06a" stroke-width="1.2" stroke-dasharray="2 2"/>
+          <path d="M184,505 C190,501 204,501 210,505" stroke="#c9a06a" stroke-width="1.2" fill="none"/>
+          <rect x="191" y="492" width="12" height="13" fill="#c99d7c"/>
+          <ellipse cx="184.5" cy="487" rx="2.6" ry="4.2" fill="#c99d7c"/><ellipse cx="209.5" cy="487" rx="2.6" ry="4.2" fill="#c99d7c"/>
+          <path d="M185,486 C184,470 190,463 197,463 C205,463 211,470 209,486 C208,494 203,497 197,497 C191,497 186,494 185,486 Z" fill="#2b1f18"/>
+          <path d="M188,476 C193,470 201,470 206,476 M187,483 C193,478 201,478 207,483" stroke="#4f3b2e" stroke-width=".8" fill="none"/>
+          <path d="M252,472 C242,472 236,482 236,496 C229,508 227,526 225,548 L220,632 L284,632 L279,548 C277,526 275,508 268,496 C268,482 262,472 252,472 Z" fill="url(#peachDeep)"/>
+          <path d="M252,472 C242,472 236,482 236,496 C229,508 227,526 225,548 L220,632" fill="none" stroke="#e3bf86" stroke-width="2"/>
+          <path d="M252,472 C262,472 268,482 268,496 C275,508 277,526 279,548 L284,632" fill="none" stroke="#e3bf86" stroke-width="2"/>
+          <path d="M222,606 C240,601 264,601 282,606" fill="none" stroke="#e3bf86" stroke-width="1.5"/>
+          <g id="bridedots" fill="#f4dcae" opacity=".8"></g>
+        </g>
+      </svg>
+      <div class="flash"></div>
+      <style>
+        .text { position: absolute; left: 22.5%; right: 22.5%; top: 11.4%; height: 59.6%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; color: var(--ink); }
+        .text > * { margin: 0; }
+        .text { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+        .arabic { font-family: "Amiri", "Traditional Arabic", serif; direction: rtl; }
+        .bismillah { font-size: 4.3cqw; line-height: 1.4; color: var(--ink); }
+        .intro { font-size: 2.55cqw; line-height: 1.38; font-weight: 600; color: var(--ink-soft); max-width: 46cqw; }
+        .names { display: flex; flex-direction: column; align-items: center; }
+        .name { font-family: "Great Vibes", "Snell Roundhand", cursive; font-size: 7cqw; line-height: 1.05; color: var(--rose); margin: 0; white-space: nowrap; }
+        .amp { font-family: "Great Vibes", cursive; font-size: 5.4cqw; line-height: 1; color: var(--gold-deep); display: flex; align-items: center; gap: 2.4cqw; }
+        .amp::before, .amp::after { content: ""; width: 7cqw; height: 1px; background: var(--gold); }
+        .parent { font-size: 2.2cqw; font-style: italic; color: var(--ink-soft); font-weight: 500; margin: .3cqw 0 .8cqw; }
+        .rule { width: 26cqw; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); position: relative; flex: none; }
+        .rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.4cqw; height: 1.4cqw; background: #d68a9a; transform: translate(-50%,-50%) rotate(45deg); }
+        .detail { line-height: 1.22; }
+        .detail .label, .rsvp .label { display: block; font-size: 2.6cqw; font-weight: 600; color: var(--gold-deep); }
+        .detail .value { display: block; font-size: 3.5cqw; white-space: nowrap; font-weight: 700; color: var(--ink); }
+        .detail .sub { display: block; font-size: 1.95cqw; font-style: italic; font-weight: 500; color: var(--ink-soft); margin-top: .2cqw; }
+        .rsvp { line-height: 1.2; max-width: 52cqw; }
+        .rsvp em { display: block; font-size: 2.1cqw; font-style: italic; font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
+        .closing { font-size: 2.7cqw; font-style: italic; font-weight: 600; color: var(--rose); }
+        .reveal { opacity: 0; transform: translateY(6px); transition: opacity .8s ease, transform .8s ease; }
+        .opened .reveal { opacity: 1; transform: none; }
+        .opened .text > :nth-child(1) { transition-delay: 1s; } .opened .text > :nth-child(2) { transition-delay: 1.15s; }
+        .opened .text > :nth-child(3) { transition-delay: 1.3s; } .opened .text > :nth-child(4) { transition-delay: 1.4s; }
+        .opened .text > :nth-child(5) { transition-delay: 1.5s; } .opened .text > :nth-child(6) { transition-delay: 1.6s; }
+        .opened .text > :nth-child(7) { transition-delay: 1.7s; } .opened .text > :nth-child(8) { transition-delay: 1.8s; }
+        .opened .text > :nth-child(9) { transition-delay: 1.9s; } .opened .text > :nth-child(10) { transition-delay: 2s; }
+        .opened .text > :nth-child(11) { transition-delay: 2.1s; }
+      </style>
+      <div class="text">
+        <p class="bismillah arabic reveal">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p class="intro reveal">Mr &amp; Mrs Brig (R) Syed Jamal Haider Zaidi cordially invite you to their beloved son&rsquo;s Nikkah ceremony</p>
+        <div class="names reveal"><p class="name">Mohsin</p></div>
+        <span class="amp reveal">&amp;</span>
+        <div class="names reveal">
+          <p class="name">Laraib</p>
+          <span class="parent">D/O Brig Syed Ali Abbas Zaidi</span>
+        </div>
+        <span class="rule reveal"></span>
+        <p class="detail reveal"><span class="label">Date</span><span class="value">Wednesday, December 23rd, 2026</span></p>
+        <p class="detail reveal"><span class="label">Time</span><span class="value">1:00 PM</span></p>
+        <p class="detail reveal"><span class="label">Venue</span><span class="value">The Serene Farm</span><span class="sub">Jammu Kashmir Agro Farming Scheme, Hussain Abad, Islamabad</span></p>
+        <p class="rsvp reveal"><span class="label">RSVP</span><em>Families of Syed Hussain Haider Zaidi &amp;<br>Syed Iqbal Haider Zaidi</em></p>
+        <p class="closing reveal">Your presence will be a blessing for us</p>
+      </div>
+    </article>
+
+    <!-- Opening card -->
+    <button class="front" id="front" type="button" aria-label="Open the Nikkah invitation">
+      <svg viewBox="0 0 445 632" aria-hidden="true">
+        <defs>
+          <radialGradient id="fbg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fffaf8"/><stop offset="1" stop-color="#f6dfd6"/></radialGradient>
+          <linearGradient id="sherPink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ebc6bc"/><stop offset=".45" stop-color="#fbe8e2"/><stop offset="1" stop-color="#e3b9ae"/></linearGradient>
+          <g id="scallop"><path d="M0,0 C4,-9 14,-9 18,0" fill="none" stroke="#b8924b" stroke-width="1.4"/><circle cx="9" cy="-4" r="1.6" fill="#c9a660"/></g>
+  <g id="paisley"><path d="M0,0 C-6,-4 -6,-13 0,-15 C6,-13 7,-5 3,-1 C2,0 1,0 0,0 Z" fill="none" stroke="#b8924b" stroke-width="1.1"/><circle cx="0" cy="-8" r="1.7" fill="#c9a660"/></g>
+        </defs>
+        <rect width="445" height="632" fill="url(#fbg)"/>
+        <g id="floraFront"></g>
+        <g transform="translate(222.5 122)">
+          <circle r="56" fill="none" stroke="url(#gold)" stroke-width="1.4"/>
+          <circle r="51" fill="none" stroke="#e8cda6" stroke-width=".6"/>
+          <g id="wreath"></g>
+          <text x="9" y="-3" font-family="Amiri, serif" font-size="56" fill="#b78a4e" text-anchor="middle">م</text>
+          <text x="-10" y="27" font-family="Amiri, serif" font-size="56" fill="#b78a4e" text-anchor="middle">ل</text>
+        </g>
+        <text x="222.5" y="258" font-family="Great Vibes, cursive" font-size="48" fill="#b0566a" text-anchor="middle">Mohsin &amp; Laraib</text>
+        <g transform="translate(222 452) scale(.43) translate(-460 -1086)">
+<g>
+  <ellipse cx="460" cy="1452" rx="300" ry="22" fill="#e2b3a6" opacity=".4"/>
+  <!-- Groom -->
+  <g>
+    <path d="M338,1150 L334,1395 L356,1395 L362,1160 Z" fill="#efe7d6" stroke="#d6c8aa" stroke-width="1"/>
+    <path d="M366,1160 L372,1395 L394,1395 L386,1150 Z" fill="#ebe2cf" stroke="#d6c8aa" stroke-width="1"/>
+    <path d="M326,1398 C326,1388 360,1386 362,1398 Z" fill="#a07c45"/>
+    <path d="M368,1398 C368,1386 402,1388 402,1398 Z" fill="#a07c45"/>
+    <!-- hanging arm -->
+    <path d="M318,870 C300,920 292,1000 296,1080 L318,1082 C316,1010 322,940 336,890 Z" fill="url(#sherPink)" stroke="#d3c4a4" stroke-width="1"/>
+    <circle cx="306" cy="1090" r="12" fill="url(#skin)"/>
+    <!-- body -->
+    <path d="M318,862 C330,852 352,848 362,848 C372,848 394,852 406,862 L420,1180 C390,1192 334,1192 302,1180 Z" fill="url(#sherPink)" stroke="#d3c4a4" stroke-width="1.2"/>
+    <path d="M362,850 V1188" stroke="#c9a660" stroke-width="1.5"/>
+    <g fill="#b8924b"><circle cx="362" cy="880" r="3"/><circle cx="362" cy="915" r="3"/><circle cx="362" cy="950" r="3"/><circle cx="362" cy="985" r="3"/><circle cx="362" cy="1020" r="3"/></g>
+    <path d="M304,1168 C335,1178 390,1178 418,1168" fill="none" stroke="#c9a660" stroke-width="2" stroke-dasharray="3 3"/>
+    <path d="M346,848 C350,862 374,862 378,848" fill="none" stroke="#b8924b" stroke-width="2.5"/>
+    <!-- raised arm -->
+    <path d="M398,866 C414,910 430,958 444,1002 L460,998 C448,954 432,900 414,862 Z" fill="url(#sherPink)" stroke="#d9b3a8" stroke-width="1"/>
+    <!-- head -->
+    <rect x="352" y="822" width="20" height="28" fill="url(#skin)"/>
+    <ellipse cx="331" cy="801" rx="4" ry="7" fill="#d6ad8c"/><ellipse cx="393" cy="801" rx="4" ry="7" fill="#d6ad8c"/><ellipse cx="362" cy="796" rx="30" ry="36" fill="url(#skin)"/>
+    <g><path d="M332,796 C326,772 334,752 351,745 C362,740 380,742 390,752 C398,762 397,780 393,794 C392,785 389,777 385,771 L382,775 C379,767 371,763 364,767 C357,762 350,766 346,772 L342,768 C337,776 333,786 332,796 Z" fill="#2b1f18"/><path d="M343,760 C350,750 362,746 374,748 M352,764 C358,754 370,751 382,756 M368,750 C376,752 384,758 388,766 M340,772 C340,764 344,758 350,754" stroke="#4f3b2e" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+    <g><path d="M333,798 C334,824 348,836 362,836 C376,836 390,824 391,798 C387,812 379,818 372,817 C368,812 356,812 352,817 C345,818 337,812 333,798 Z" fill="#2f221a" opacity=".55"/><path d="M350,815 C355,809 369,809 374,815 C367,813 357,813 350,815 Z" fill="#2f221a" opacity=".7"/></g>
+  </g>
+  <!-- Bride -->
+  <g>
+    <!-- hair -->
+    <path d="M506,808 C500,860 498,920 510,970 L576,970 C584,920 582,860 574,808 Z" fill="#33251c"/>
+    <!-- veil back -->
+    <path d="M540,762 C584,770 604,830 610,900 C626,1040 660,1260 690,1420 L620,1430 C600,1250 590,1060 578,930 Z" fill="url(#veil)" stroke="#c9a660" stroke-width="2"/>
+    <!-- lehenga -->
+    <path d="M506,990 L574,990 C620,1110 690,1260 768,1420 C700,1452 420,1456 352,1420 C420,1270 470,1120 506,990 Z" fill="url(#lehenga)" stroke="#c7b48c" stroke-width="1.2"/>
+    <g id="lehengaBandsF"></g>
+    <path d="M352,1420 C420,1456 700,1452 768,1420" fill="none" stroke="#b8924b" stroke-width="3"/>
+    <!-- choli -->
+    <path d="M512,862 C522,852 560,852 570,862 L578,994 L502,994 Z" fill="#f4d4cb" stroke="#c9a660" stroke-width="1.2"/>
+    <path d="M504,986 H578" stroke="#b8924b" stroke-width="3"/>
+    <g fill="#c9a660"><circle cx="522" cy="900" r="1.6"/><circle cx="540" cy="912" r="1.6"/><circle cx="558" cy="900" r="1.6"/><circle cx="531" cy="940" r="1.6"/><circle cx="550" cy="940" r="1.6"/><circle cx="540" cy="965" r="1.6"/></g>
+    <!-- raised arm -->
+    <path d="M514,872 C500,920 484,966 466,1008 L452,1002 C470,962 486,916 500,866 Z" fill="url(#skin)"/>
+    <path d="M470,976 L485,982" stroke="#c9a660" stroke-width="4"/>
+    <!-- lowered arm -->
+    <path d="M572,872 C590,920 596,980 592,1040 L578,1040 C578,990 572,930 560,890 Z" fill="url(#skin)"/>
+    <path d="M578,1020 L593,1020" stroke="#c9a660" stroke-width="4"/>
+    <!-- head -->
+    <rect x="531" y="826" width="18" height="30" fill="url(#skin)"/>
+    <ellipse cx="540" cy="804" rx="28" ry="34" fill="url(#skin)"/>
+    <path d="M512,806 C508,770 524,762 540,762 C558,762 574,772 568,806 C562,784 520,784 512,806 Z" fill="#33251c"/>
+    <!-- veil front over head -->
+    <path d="M506,812 C504,772 522,754 542,754 C566,754 582,774 580,812 C584,780 566,762 542,762 C520,762 506,780 506,812 Z" fill="#f6dbd3" stroke="#c9a660" stroke-width="2"/>
+    <circle cx="540" cy="768" r="4" fill="#c9a660"/>
+  </g>
+  <!-- joined hands -->
+  <circle cx="456" cy="1008" r="12" fill="url(#skin)"/>
+</g>
+        </g>
+      </svg>
+    </button>
+    <div class="beam"></div>
+  </div>
+
+  <style>
+    .after { margin-top: 18px; text-align: center; min-height: 112px; }
+    .hint { font-size: 1.25rem; font-style: italic; font-weight: 600; color: var(--page-text); animation: pulse 2.2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .45; } }
+    .opened .hint { display: none; }
+    .more { opacity: 0; visibility: hidden; transition: opacity .8s ease 2.3s; }
+    .opened .more { opacity: 1; visibility: visible; }
+    .countdown { display: flex; gap: 18px; justify-content: center; margin-bottom: 12px; }
+    .countdown b { display: block; font-size: 1.5rem; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+    .countdown small { font-size: .95rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .actions a, .actions button { font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; text-decoration: none; padding: 9px 18px; min-height: 44px; border-radius: 999px; border: 1px solid #b86a78; background: #b86a78; color: #fff8f4; }
+    .actions .ghost { background: transparent; color: var(--page-text); border-color: var(--gold); }
+    .actions a:focus-visible, .actions button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  </style>
+  <div class="after">
+    <p class="hint">Tap the card to open</p>
+    <div class="more">
+      <div class="countdown" aria-label="Time until the Nikkah">
+        <div><b id="cd-d">0</b><small>days</small></div>
+        <div><b id="cd-h">0</b><small>hours</small></div>
+        <div><b id="cd-m">0</b><small>minutes</small></div>
+      </div>
+      <div class="actions">
+        <a id="cal" target="_blank" rel="noopener">Add to calendar</a>
+        <a class="ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=The+Serene+Farm+Hussain+Abad+Islamabad">Get directions</a>
+        <button type="button" class="ghost" id="bless">Send blessings</button>
+      </div>
+    </div>
+  </div>
+</main>
+<canvas id="fx"></canvas>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const greens = ['#9caf92', '#b3c2a8', '#8a9e80', '#a7b79b'];
+  const roseFills = { p: 'url(#rP)', w: 'url(#rW)', r: 'url(#rR)', b: 'url(#rB)' };
+  const pickRose = () => { const v = rnd(); return v < .48 ? 'p' : v < .82 ? 'w' : v < .92 ? 'b' : 'r'; };
+
+  function el(parent, tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  function leaf(g, x, y, s, r) { el(g, 'use', { href: '#leaf', transform: `translate(${x},${y}) rotate(${r}) scale(${s})`, fill: greens[Math.floor(rnd() * 4)] }); }
+  function rose(g, x, y, s, kind) { const k = kind || pickRose(); const d = 42 * s; el(g, 'use', { href: '#rose', x: x - d / 2, y: y - d / 2, width: d, height: d, fill: roseFills[k], transform: `rotate(${Math.round(rnd() * 70)} ${x} ${y})` }); }
+  function blossom(g, x, y, s) { el(g, 'use', { href: '#blossom', transform: `translate(${x},${y}) rotate(${rnd() * 70}) scale(${s})` }); }
+  function group(parent, ox, oy, b) { return el(parent, 'g', { class: 'sway' + (b ? ' b' : ''), style: `transform-origin:${ox}px ${oy}px` }); }
+  function cluster(parent, cx, cy, a0, a1, roses, spread, b) {
+    const g = group(parent, cx, cy, b);
+    for (let i = 0; i < 20; i++) { const a = a0 + (a1 - a0) * (i + rnd() * .6) / 20, rad = a * Math.PI / 180, d = spread * (.75 + rnd() * .45); leaf(g, cx + Math.cos(rad) * d, cy + Math.sin(rad) * d, .9 + rnd() * .5, a + (rnd() - .5) * 30); }
+    for (const [x, y, s, k] of roses) rose(g, cx + x, cy + y, s, k);
+    for (let i = 0; i < 12; i++) blossom(g, cx + (rnd() - .5) * spread * 1.6, cy + (rnd() - .5) * spread * 1.6, .7 + rnd() * .5);
+    return g;
+  }
+
+  // Inside card florals
+  const fin = document.getElementById('floraIn');
+  cluster(fin, 55, 50, -20, 120, [[-5, -5, 1.3, 'p'], [55, -22, 0.94, 'w'], [-22, 55, 0.86, 'w'], [82, 6, 0.65, 'r'], [22, 34, 0.72, 'p']], 62);
+  cluster(fin, 55, 575, 180, 340, [[-8, 5, 1.37, 'w'], [52, 36, 0.94, 'p'], [-26, -70, 0.79, 'p'], [70, 46, 0.65, 'r'], [26, -30, 0.72, 'b']], 62, true);
+  cluster(fin, 392, 572, 200, 360, [[12, 5, 1.37, 'p'], [-50, 40, 0.94, 'w'], [34, -74, 0.72, 'w'], [-70, 48, 0.58, 'r'], [-20, -30, 0.72, 'b']], 62);
+  cluster(fin, 30, 190, -60, 60, [[0, 0, 0.61, 'p']], 30, true);
+  
+
+  // Front cover: corner roses, monogram wreath, lehenga embroidery
+  const ff = document.getElementById('floraFront');
+  cluster(ff, 24, 24, -10, 100, [[10, 6, 1.5, 'w'], [58, -6, 1.05, 'p'], [-6, 58, 1, 'p'], [46, 40, .72, 'w'], [90, 6, .55, 'r']], 55);
+  cluster(ff, 421, 24, 80, 190, [[-10, 6, 1.5, 'p'], [-58, -6, 1.05, 'w'], [6, 58, 1, 'w'], [-46, 40, .72, 'p'], [-90, 6, .55, 'r']], 55, true);
+  cluster(ff, 24, 608, -100, 10, [[10, -6, 1.5, 'p'], [58, 6, 1.05, 'w'], [-6, -58, 1, 'w'], [46, -40, .72, 'p'], [90, -4, .55, 'r']], 55, true);
+  cluster(ff, 421, 608, 170, 280, [[-10, -6, 1.5, 'w'], [-58, 6, 1.05, 'p'], [6, -58, 1, 'p'], [-46, -40, .72, 'w'], [-90, -4, .55, 'r']], 55);
+  const wr = document.getElementById('wreath');
+  for (let a = 100; a <= 230; a += 9) { const r = a * Math.PI / 180; leaf(wr, Math.cos(r) * 56, Math.sin(r) * 56, .42, a + 90 + (a % 2 ? 30 : -30)); }
+  for (let a = -50; a <= 40; a += 10) { const r = a * Math.PI / 180; leaf(wr, Math.cos(r) * 56, Math.sin(r) * 56, .38, a + 90 + (a % 2 ? 30 : -30)); }
+  [[165, 'p'], [205, 'w'], [-20, 'w'], [18, 'p']].forEach(([a, k]) => { const r = a * Math.PI / 180; rose(wr, Math.cos(r) * 56, Math.sin(r) * 56, .26, k); });
+  const lb = document.getElementById('lehengaBandsF');
+  const left = y => 506 - (y - 990) * (154 / 430), right = y => 574 + (y - 990) * (194 / 430);
+  [1060, 1150, 1250, 1340, 1400].forEach((y, i) => { const l = left(y) + 6, r = right(y) - 6; for (let x = l; x < r - 18; x += 20) el(lb, 'use', { href: i % 2 ? '#scallop' : '#paisley', transform: `translate(${x + (i % 2 ? 0 : 9)},${y})` }); });
+  for (let k = 0; k < 110; k++) { const y = 1000 + rnd() * 400, l = left(y) + 8, r = right(y) - 8; el(lb, 'circle', { cx: l + rnd() * (r - l), cy: y, r: 1 + rnd() * 1.2, fill: '#c9a06a', opacity: '.7' }); }
+  // embroidery on the bride's dupatta (back view)
+  const bdots = document.getElementById('bridedots');
+  for (let i = 0; i < 60; i++) { const y = 488 + rnd() * 136, half = 12 + (y - 488) * .2; el(bdots, 'circle', { cx: 252 + (rnd() * 2 - 1) * half * .8, cy: y, r: .9 + rnd() * .6 }); }
+
+  // ---- Open with spotlight ----
+  const stage = document.getElementById('stage');
+  const front = document.getElementById('front');
+  let opened = false;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  front.addEventListener('click', () => {
+    if (opened) return; opened = true;
+    stage.classList.add('lighting');
+    setTimeout(() => { stage.classList.add('opened'); burst(); }, reduce ? 0 : 900);
+    setTimeout(() => stage.classList.remove('lighting'), reduce ? 0 : 2600);
+    front.setAttribute('aria-hidden', 'true'); front.tabIndex = -1;
+  });
+
+  // ---- Countdown, calendar ----
+  const eventStart = new Date('2026-12-23T13:00:00+05:00');
+  function tick() {
+    let diff = Math.max(0, eventStart - new Date());
+    const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = h;
+    document.getElementById('cd-m').textContent = Math.floor(diff / 60000);
+  }
+  tick(); setInterval(tick, 30000);
+  const params = new URLSearchParams({
+    action: 'TEMPLATE', text: 'Nikkah of Mohsin & Laraib', dates: '20261223T080000Z/20261223T130000Z',
+    details: 'Mr & Mrs Brig (R) Syed Jamal Haider Zaidi cordially invite you to the Nikkah of their son Mohsin with Laraib, D/O Brig Syed Ali Abbas Zaidi.',
+    location: 'The Serene Farm, House No 48, Jammu Kashmir Agro Farming Scheme, Hussain Abad, Islamabad, Pakistan'
+  });
+  document.getElementById('cal').href = 'https://calendar.google.com/calendar/render?' + params.toString();
+
+  // ---- Petals and sparkles ----
+  const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  function size() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  const petalCols = ['#f6b3c1', '#f9cdd7', '#ffffff', '#f4a2b4', '#fde3e8', '#d9566c'];
+  const petals = [], sparks = [];
+  function petal(y0) {
+    return { x: Math.random() * W, y: y0 ?? -20 - Math.random() * H * .3, s: 5 + Math.random() * 6, vy: .35 + Math.random() * .7, sw: .6 + Math.random() * 1.2,
+      ph: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .03, c: petalCols[Math.floor(Math.random() * petalCols.length)] };
+  }
+  function burst() {
+    if (reduce) return;
+    for (let i = 0; i < 26; i++) petals.push(petal(-Math.random() * 200));
+    const r = document.querySelector('.shell').getBoundingClientRect();
+    for (let i = 0; i < 40; i++) sparks.push(spark(r, true));
+  }
+  function spark(r, big) {
+    return { x: r.left + Math.random() * r.width, y: r.top + Math.random() * r.height, t: 0, life: 60 + Math.random() * 90, s: (big ? 4 : 2.5) + Math.random() * 3.5 };
+  }
+  function drawPetal(p) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, .55 + .45 * Math.abs(Math.cos(p.ph * 1.3)));
+    const s = p.s; ctx.beginPath(); ctx.moveTo(0, -s);
+    ctx.bezierCurveTo(s * .95, -s * .75, s * .85, s * .65, 0, s); ctx.bezierCurveTo(-s * .85, s * .65, -s * .95, -s * .75, 0, -s);
+    ctx.fillStyle = p.c; ctx.globalAlpha = .9; ctx.fill();
+    ctx.strokeStyle = 'rgba(200,110,130,.35)'; ctx.lineWidth = .6; ctx.stroke(); ctx.restore();
+  }
+  function drawSpark(k) {
+    const a = Math.sin(Math.PI * k.t / k.life); const s = k.s * (.6 + .4 * a);
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(k.x, k.y);
+    ctx.fillStyle = '#fff6dc'; ctx.shadowColor = '#ffd98a'; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.moveTo(0, -s); ctx.quadraticCurveTo(0, 0, s, 0); ctx.quadraticCurveTo(0, 0, 0, s); ctx.quadraticCurveTo(0, 0, -s, 0); ctx.quadraticCurveTo(0, 0, 0, -s); ctx.fill();
+    ctx.restore();
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    const r = document.querySelector('.shell').getBoundingClientRect();
+    const target = opened ? 7 : 4;
+    if (sparks.length < target && Math.random() < .12) sparks.push(spark(r, false));
+    for (let i = sparks.length - 1; i >= 0; i--) { const k = sparks[i]; k.t++; if (k.t > k.life) sparks.splice(i, 1); else drawSpark(k); }
+    if (opened && petals.length < 22 && Math.random() < .04) petals.push(petal());
+    for (let i = petals.length - 1; i >= 0; i--) {
+      const p = petals[i]; p.ph += .02; p.y += p.vy; p.x += Math.sin(p.ph) * p.sw * .6; p.rot += p.vr;
+      if (p.y > H + 20) petals.splice(i, 1); else drawPetal(p);
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!reduce) requestAnimationFrame(frame);
+
+  document.getElementById('bless').addEventListener('click', () => { if (!reduce) for (let i = 0; i < 30; i++) petals.push(petal(-Math.random() * 120)); });
+}
+</script>
+</body>
+</html>
